@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=George's Camera
+Comment=Live view from any USB camera, with photo capture, video recording and optional audio
+Exec=python3 @APP_PATH@
+Icon=georges-camera
+Terminal=false
+Categories=Graphics;Photography;
+Keywords=camera;webcam;video;record;photo;snapshot;
+StartupNotify=true
+StartupWMClass=io.github.nodejavascript.GeorgesCamera

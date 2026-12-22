@@ -1,0 +1,97 @@
+# George's Camera
+
+**Your camera should be yours to look through — no account, no cloud, and no browser tab between you and the sensor.**
+
+George's Camera is a small Linux desktop app for any USB camera the kernel can see — a webcam, a microscope, a capture dongle. It shows the live picture, takes photos, records video (with optional microphone audio), and keeps what you make in one small library. Everything stays on your own machine.
+
+## What it does
+
+- **Live view** of any V4L2 camera, with a camera dropdown. A camera you plug in is picked up within a couple of seconds and the view switches to it.
+- **Take Photo** (`Space`) — writes a JPEG at the camera's best mode (up to 1920×1080).
+- **Record** (`R`) — records the live stream to an H.264 MP4.
+- **Record audio** — pick a microphone from the dropdown and tick the checkbox. The checkbox is live: tick it mid-recording and audio starts from that moment; untick and it goes quiet again.
+- **Library** (`L`) — thumbnail grid or list view (your choice is remembered). Newest first, with the date, file size and — for videos — the length. Single-click selects, Shift-click selects a range, Ctrl-click toggles items, double-click opens. Right-click for Open, Show in Files, Rename, Move To, Copy To, Star, Move to Trash, Delete Permanently and Properties — single or several at once.
+- **Fullscreen** (`F11`).
+- **Opening media stays normal**: videos open in your default video app, photos open in your default image app.
+
+## Dependencies (what the app needs to work)
+
+George's Camera needs two things:
+
+- **Python 3 with GTK 4 bindings** (PyGObject)
+- **ffmpeg**
+
+Audio recording additionally uses the PulseAudio/PipeWire tools (`pactl`, `arecord`), which a normal Linux desktop already has.
+
+The installer does **not** install any of these and does not require you to. They are only listed here for reference, in case the app starts and something is missing:
+
+| Distro | For reference only |
+|---|---|
+| Debian / Ubuntu | `sudo apt install python3-gi gir1.2-gtk-4.0 ffmpeg` |
+| Fedora | `sudo dnf install python3-gobject gtk4 ffmpeg` |
+| Arch | `sudo pacman -S python-gobject gtk4 ffmpeg` |
+
+## Install
+
+```bash
+git clone https://github.com/nodejavascript/georges-camera.git
+cd georges-camera
+./install.sh
+```
+
+The installer only installs George's Camera: the app goes into `~/.local/share/georges-camera/`, the **George's Camera** entry into your applications menu, the icon, and the `georges-camera` command into `~/.local/bin`. It installs nothing else.
+
+### Manual install
+
+If you would rather not run the script, the same steps by hand:
+
+```bash
+# 1. the app
+mkdir -p ~/.local/share/georges-camera
+install -m 755 georges_camera.py ~/.local/share/georges-camera/georges_camera.py
+
+# 2. the icon
+mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+install -m 644 georges-camera.png ~/.local/share/icons/hicolor/256x256/apps/georges-camera.png
+
+# 3. the menu entry
+sed "s|@APP_PATH@|$HOME/.local/share/georges-camera/georges_camera.py|g" \
+  georges-camera.desktop.in > ~/.local/share/applications/io.github.nodejavascript.GeorgesCamera.desktop
+
+# 4. command
+mkdir -p ~/.local/bin
+ln -sf ~/.local/share/georges-camera/georges_camera.py ~/.local/bin/georges-camera
+```
+
+## Run
+
+Open **George's Camera** from your applications menu (Super, type "George's Camera"), or run `georges-camera` (or `python3 ~/.local/share/georges-camera/georges_camera.py`).
+
+`python3 georges_camera.py --list` prints the cameras it can see.
+
+## Where your files go
+
+| What | Where |
+|---|---|
+| Photos and recordings | `~/Pictures/Camera/camera-YYYYMMDD-HHMMSS.jpg` / `.mp4` |
+| Settings (last camera, microphone, starred items, library view) | `~/.config/camera-app.json` |
+| Thumbnail and length cache | `~/.cache/camera-app/` |
+
+## Uninstall
+
+```bash
+rm -rf ~/.local/share/georges-camera
+rm -f  ~/.local/share/applications/io.github.nodejavascript.GeorgesCamera.desktop
+rm -f  ~/.local/share/icons/hicolor/256x256/apps/georges-camera.png
+rm -f  ~/.local/bin/georges-camera
+```
+
+Your photos and videos in `~/Pictures/Camera` are left alone.
+
+## How it works
+
+The camera is read by `ffmpeg` over V4L2 (MJPEG passed through untouched when the camera offers it). The newest JPEG frame is kept in memory for the live view, the same frame stream becomes the H.264 recording, and the microphone is captured through PulseAudio/PipeWire. When a recording that used audio stops, the audio is muxed into the MP4. The interface is pure GTK 4 via PyGObject. Nothing is uploaded anywhere; there is no network code in the app.
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
