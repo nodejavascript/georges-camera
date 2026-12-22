@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Build the George's Camera .deb into dist/.
-# Usage: ./build-deb.sh [version]   (default 1.0.0)
+# Usage: ./build-deb.sh [version]   (default 1.0.1)
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-VERSION="${1:-1.0.0}"
+VERSION="${1:-1.0.1}"
 APP_PATH="/usr/lib/georges-camera/georges_camera.py"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
@@ -44,11 +44,10 @@ chmod 644 "$STAGE/usr/share/doc/georges-camera/changelog.Debian.gz"
 chmod 755 "$STAGE"
 find "$STAGE" -type d -exec chmod 755 {} +
 
-# package control and maintainer scripts
+# package control — no maintainer scripts: dpkg's own triggers (desktop-file-utils,
+# hicolor-icon-theme, gnome-menus) refresh the menu and icon caches for us
 sed "s|@VERSION@|$VERSION|g" "$HERE/packaging/control" > "$STAGE/DEBIAN/control"
 chmod 644 "$STAGE/DEBIAN/control"
-install -m 755 "$HERE/packaging/postinst" "$STAGE/DEBIAN/postinst"
-install -m 755 "$HERE/packaging/postrm" "$STAGE/DEBIAN/postrm"
 
 mkdir -p "$HERE/dist"
 OUT="$HERE/dist/georges-camera_${VERSION}_all.deb"

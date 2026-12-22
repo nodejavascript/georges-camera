@@ -6,10 +6,10 @@ George's Camera is a small Linux desktop app for any USB camera the kernel can s
 
 ## Download
 
-**Ubuntu / Debian:** **[⬇ Download georges-camera_1.0.0_all.deb](https://github.com/nodejavascript/georges-camera/releases/latest/download/georges-camera_1.0.0_all.deb)** — then install it with:
+**Ubuntu / Debian:** **[⬇ Download georges-camera_1.0.1_all.deb](https://github.com/nodejavascript/georges-camera/releases/latest/download/georges-camera_1.0.1_all.deb)** — then install it with:
 
 ```bash
-sudo apt install ./georges-camera_1.0.0_all.deb
+sudo apt install ./georges-camera_1.0.1_all.deb
 ```
 
 Every version, and the source zip, is on the **[Releases page](https://github.com/nodejavascript/georges-camera/releases)**. No .deb? You can install from source instead — see [Install](#install).
@@ -59,13 +59,15 @@ The **.deb** lets `apt` install them for you if they are missing. The **install.
 
 ### From the .deb (Ubuntu, Debian and their derivatives)
 
-Download [georges-camera_1.0.0_all.deb](https://github.com/nodejavascript/georges-camera/releases/latest/download/georges-camera_1.0.0_all.deb) — or pick a version on the [Releases](https://github.com/nodejavascript/georges-camera/releases/latest) page — then install it with:
+Download [georges-camera_1.0.1_all.deb](https://github.com/nodejavascript/georges-camera/releases/latest/download/georges-camera_1.0.1_all.deb) — or pick a version on the [Releases](https://github.com/nodejavascript/georges-camera/releases/latest) page — then install it with:
 
 ```bash
-sudo apt install ./georges-camera_1.0.0_all.deb
+sudo apt install ./georges-camera_1.0.1_all.deb
 ```
 
 `apt` will install the two things the app needs to run (Python 3 with GTK 4, and ffmpeg) if your machine does not already have them — you do not need to install those yourself.
+
+If apt prints lines like *Note, selecting 'georges-camera' instead of …* or *Notice: Download is performed unsandboxed as root…* — those are apt's routine remarks about installing any local `.deb` from your home folder, not errors. The install finished when you see `Setting up georges-camera`.
 
 The package puts the app in `/usr/lib/georges-camera/`, the **George's Camera** menu entry and icon in the system folders, and the `georges-camera` command in `/usr/bin`. Remove the app later with `sudo apt remove georges-camera`.
 
