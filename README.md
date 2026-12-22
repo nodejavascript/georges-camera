@@ -4,6 +4,16 @@
 
 George's Camera is a small Linux desktop app for any USB camera the kernel can see — a webcam, a microscope, a capture dongle. It shows the live picture, takes photos, records video (with optional microphone audio), and keeps what you make in one small library. Everything stays on your own machine.
 
+## Download
+
+**Ubuntu / Debian:** **[⬇ Download georges-camera_1.0.0_all.deb](https://github.com/nodejavascript/georges-camera/releases/latest/download/georges-camera_1.0.0_all.deb)** — then install it with:
+
+```bash
+sudo apt install ./georges-camera_1.0.0_all.deb
+```
+
+Every version, and the source zip, is on the **[Releases page](https://github.com/nodejavascript/georges-camera/releases)**. No .deb? You can install from source instead — see [Install](#install).
+
 ## What it does
 
 - **Live view** of any V4L2 camera, with a camera dropdown. A camera you plug in is picked up within a couple of seconds and the view switches to it.
@@ -24,6 +34,8 @@ The same library in list view, with date, size, type and video length:
 
 ![George's Camera — library list view](docs/screenshot-library-list.png)
 
+Right-clicking an item in the list opens the action menu — **Open**, **Show in Files**, **Rename…**, **Move To…**, **Copy To…**, **Star** / **Unstar**, **Move to Trash**, **Delete Permanently…** and **Properties**. Select several first (Shift-click a range, Ctrl-click to toggle) and the menu changes to the actions that apply to all of them: **Move To…**, **Copy To…**, **Star**, **Move to Trash** and **Delete Permanently…**.
+
 The files in these screenshots are generated test patterns, not real camera photos.
 
 ## Dependencies (what the app needs to work)
@@ -35,7 +47,7 @@ George's Camera needs two things:
 
 Audio recording additionally uses the PulseAudio/PipeWire tools (`pactl`, `arecord`), which a normal Linux desktop already has.
 
-The installer does **not** install any of these and does not require you to. They are only listed here for reference, in case the app starts and something is missing:
+The **.deb** lets `apt` install them for you if they are missing. The **install.sh** script installs only George's Camera and none of these — they are listed here for reference, in case the app starts and something is missing:
 
 | Distro | For reference only |
 |---|---|
@@ -47,7 +59,7 @@ The installer does **not** install any of these and does not require you to. The
 
 ### From the .deb (Ubuntu, Debian and their derivatives)
 
-Download the latest `georges-camera_<version>_all.deb` from the [Releases](https://github.com/nodejavascript/georges-camera/releases/latest) page, then install it with:
+Download [georges-camera_1.0.0_all.deb](https://github.com/nodejavascript/georges-camera/releases/latest/download/georges-camera_1.0.0_all.deb) — or pick a version on the [Releases](https://github.com/nodejavascript/georges-camera/releases/latest) page — then install it with:
 
 ```bash
 sudo apt install ./georges-camera_1.0.0_all.deb
