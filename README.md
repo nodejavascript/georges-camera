@@ -14,6 +14,18 @@ George's Camera is a small Linux desktop app for any USB camera the kernel can s
 - **Fullscreen** (`F11`).
 - **Opening media stays normal**: videos open in your default video app, photos open in your default image app.
 
+## Screenshots
+
+The library in thumbnail view:
+
+![George's Camera — library thumbnail view](docs/screenshot-library-thumbnails.png)
+
+The same library in list view, with date, size, type and video length:
+
+![George's Camera — library list view](docs/screenshot-library-list.png)
+
+The files in these screenshots are generated test patterns, not real camera photos.
+
 ## Dependencies (what the app needs to work)
 
 George's Camera needs two things:
