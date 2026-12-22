@@ -1,0 +1,18 @@
+Package: georges-camera
+Version: @VERSION@
+Section: graphics
+Priority: optional
+Architecture: all
+Maintainer: nodejavascript <nodejavascript@users.noreply.github.com>
+Depends: python3, python3-gi, gir1.2-gtk-4.0, ffmpeg, xdg-utils, libglib2.0-bin
+Recommends: python3-pil, pulseaudio-utils, alsa-utils
+Suggests: vlc
+Homepage: https://github.com/nodejavascript/georges-camera
+Description: live view from any USB camera, with photo capture and video recording
+ George's Camera is a small GTK 4 desktop app for any USB camera the kernel
+ can see — a webcam, a microscope, a capture dongle. It shows the live
+ picture, takes photos, records video with optional microphone audio, and
+ keeps the results in one small library.
+ .
+ Photos and recordings are saved to ~/Pictures/Camera. Everything stays on
+ the local machine; the app makes no network connections.

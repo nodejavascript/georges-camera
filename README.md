@@ -45,6 +45,20 @@ The installer does **not** install any of these and does not require you to. The
 
 ## Install
 
+### From the .deb (Ubuntu, Debian and their derivatives)
+
+Download the latest `georges-camera_<version>_all.deb` from the [Releases](https://github.com/nodejavascript/georges-camera/releases/latest) page, then install it with:
+
+```bash
+sudo apt install ./georges-camera_1.0.0_all.deb
+```
+
+`apt` will install the two things the app needs to run (Python 3 with GTK 4, and ffmpeg) if your machine does not already have them — you do not need to install those yourself.
+
+The package puts the app in `/usr/lib/georges-camera/`, the **George's Camera** menu entry and icon in the system folders, and the `georges-camera` command in `/usr/bin`. Remove the app later with `sudo apt remove georges-camera`.
+
+### From source (any Linux distribution, no sudo needed)
+
 ```bash
 git clone https://github.com/nodejavascript/georges-camera.git
 cd georges-camera
@@ -90,6 +104,14 @@ Open **George's Camera** from your applications menu (Super, type "George's Came
 | Thumbnail and length cache | `~/.cache/camera-app/` |
 
 ## Uninstall
+
+If you installed the .deb:
+
+```bash
+sudo apt remove georges-camera
+```
+
+If you installed with `./install.sh`:
 
 ```bash
 rm -rf ~/.local/share/georges-camera

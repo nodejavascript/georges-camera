@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.nodejavascript.GeorgesCamera</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>George's Camera</name>
+  <summary>Live view from any USB camera, with photo capture and video recording</summary>
+  <description>
+    <p>
+      George's Camera is a small GTK 4 desktop app for any USB camera the kernel
+      can see — a webcam, a microscope, a capture dongle. It shows the live
+      picture, takes photos, records video with optional microphone audio, and
+      keeps the results in one small library.
+    </p>
+    <p>
+      Photos and recordings are saved to ~/Pictures/Camera. Everything stays on
+      the local machine; the app makes no network connections.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.nodejavascript.GeorgesCamera.desktop</launchable>
+  <url type="homepage">https://github.com/nodejavascript/georges-camera</url>
+  <developer id="io.github.nodejavascript">
+    <name>nodejavascript</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="2026-12-22"/>
+  </releases>
+</component>

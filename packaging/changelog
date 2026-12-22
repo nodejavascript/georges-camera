@@ -1,0 +1,7 @@
+georges-camera (@VERSION@) stable; urgency=medium
+
+  * George's Camera @VERSION@: live view for any V4L2 camera, photo capture,
+    video recording with optional microphone audio, library with thumbnail and
+    list views.
+
+ -- nodejavascript <nodejavascript@users.noreply.github.com>  Tue, 22 Dec 2026 12:00:00 -0500
