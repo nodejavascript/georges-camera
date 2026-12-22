@@ -21,15 +21,19 @@ test('og:site_name and the canonical URL name the host', () => {
   assert.match(html, /<link rel="canonical" href="https:\/\/georges-camera\.nodejavascript\.com\/"/);
 });
 
-test('the page carries no executable JavaScript', () => {
-  // the only <script> allowed is the structured-data block, which is JSON, not code
-  const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)];
-  for (const [, attrs] of scripts) {
-    assert.match(attrs, /type="application\/ld\+json"/, `unexpected script tag: <script${attrs}>`);
+test('the only scripts are the JSON-LD block and the two first-party files', () => {
+  const srcs = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/gi)].map((m) => m[1]);
+  assert.deepEqual(srcs, ['/consent.js', '/rollbar.js'], 'the only script files are the consent gate and the reporter');
+  // every script WITHOUT a src must be the structured-data block, which is JSON, not code
+  for (const [, attrs] of html.matchAll(/<script\b([^>]*)>/gi)) {
+    if (/\ssrc=/.test(attrs)) continue;
+    assert.match(attrs, /type="application\/ld\+json"/, `unexpected inline script: <script${attrs}>`);
   }
-  assert.equal(/<script[^>]*\ssrc=/i.test(html), false, 'a script with src=');
   assert.equal(/\son[a-z]+\s*=\s*"/i.test(html), false, 'an inline event handler attribute');
   assert.equal(/javascript:/i.test(html), false, 'a javascript: URL');
+  // the Google tag is NOT in the page — consent.js appends it only after a yes
+  assert.equal(/googletagmanager/i.test(html.replace(/<!--[\s\S]*?-->/g, '')), false, 'the Google tag is in the page');
+  assert.match(html, /<script src="\/consent\.js" data-ga-id="G-[A-Z0-9]+" defer><\/script>/);
 });
 
 test('no link writes a .html URL', () => {

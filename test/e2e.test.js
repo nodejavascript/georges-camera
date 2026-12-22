@@ -55,9 +55,9 @@ test('rendered page: the title is the host and the h1 is the belief', () => {
   assert.match(dom, /<h1[^>]*>Your camera should be yours to look through\.<\/h1>/);
 });
 
-test('rendered page: nothing executable runs — only the JSON-LD data block is a <script>', () => {
-  const scripts = [...dom.matchAll(/<script\b([^>]*)>/gi)].map((m) => m[1]);
-  for (const attrs of scripts) assert.match(attrs, /type="application\/ld\+json"/, `executable script: <script${attrs}>`);
+test('rendered page: the only script files are the consent gate and the reporter', () => {
+  const srcs = [...dom.matchAll(/<script[^>]*\ssrc="([^"]+)"/gi)].map((m) => m[1]);
+  assert.deepEqual(srcs, ['/consent.js', '/rollbar.js']);
 });
 
 test('rendered page: the header brand goes to this site, the footer links home and the pattern layer is painted', () => {
