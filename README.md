@@ -4,6 +4,8 @@
 
 George's Camera is a small Linux desktop app for any USB camera the kernel can see — a webcam, a microscope, a capture dongle. It shows the live picture, takes photos, records video (with optional microphone audio), and keeps what you make in one small library. Everything stays on your own machine.
 
+**Website:** [https://georges-camera.nodejavascript.com](https://georges-camera.nodejavascript.com) — the screenshots, the download and the install steps, on a page with no JavaScript.
+
 ## Download
 
 **Ubuntu / Debian:** **[⬇ Download georges-camera_1.0.1_all.deb](https://github.com/nodejavascript/georges-camera/releases/latest/download/georges-camera_1.0.1_all.deb)** — save it to your Downloads folder, then install it:
