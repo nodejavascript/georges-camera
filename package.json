@@ -1,0 +1,12 @@
+{
+  "name": "georges-camera",
+  "private": true,
+  "version": "1.0.1",
+  "description": "George's Camera — a GTK 4 desktop app for any USB camera",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/site.test.js",
+    "test:e2e": "node --test test/e2e.test.js",
+    "test:live": "node tools/verify-live.mjs"
+  }
+}
